@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>내 숨결 🌎</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="container">
+
+        <div class="earth">🌎</div>
+
+        <h1>Hey, Vinutha ❤️</h1>
+
+        <p>
+            Before this year begins,
+            I have something special to tell you.
+        </p>
+
+        <button onclick="window.location.href='/letter'">
+    OPEN MY SURPRISE ❤️
+        </button>
+
+        <h2 id="message"></h2>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

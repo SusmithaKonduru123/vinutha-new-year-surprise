@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise 💌</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="container">
+
+        <h1>Hey, Bestie! ❤️</h1>
+
+        <h2>Someone has a little surprise for you...</h2>
+
+        <p>A little gift from my heart to yours. 💗</p>
+
+        <div class="envelope-wrapper"
+             onclick="goToMessage()">
+
+            <div class="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">💌</div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-front"></div>
+
+            </div>
+
+        </div>
+
+        <p class="click-text">
+            Click the envelope to open ❤️
+        </p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

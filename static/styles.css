@@ -1,0 +1,495 @@
+/* =================================
+   GENERAL WEBSITE DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #10002b,
+        #3c096c,
+        #7b2cbf,
+        #ff4d8d
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 30px 15px;
+}
+
+
+/* =================================
+   FLOATING HEARTS AND STARS
+================================= */
+
+.floating-elements {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -50px;
+
+    animation: floatUp linear infinite;
+
+    opacity: 0;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   PAGE 1 - WELCOME SCREEN
+================================= */
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    padding: 30px;
+    max-width: 700px;
+
+    animation: appear 2s ease;
+}
+
+.earth {
+    font-size: 110px;
+
+    animation: rotate 10s linear infinite;
+
+    filter: drop-shadow(0 0 25px pink);
+}
+
+h1 {
+    font-size: 50px;
+    color: #ffc8dd;
+
+    margin: 25px 0;
+
+    text-shadow: 0 0 20px #ff4d8d;
+}
+
+.container p {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+
+/* =================================
+   BUTTON DESIGN
+================================= */
+
+button {
+    padding: 18px 35px;
+
+    background: linear-gradient(
+        45deg,
+        #ff006e,
+        #ff8fab
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 40px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px #ff4d8d;
+
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.1);
+
+    box-shadow: 0 0 40px #ffb3c6;
+}
+
+
+/* =================================
+   PAGE 2 - ENVELOPE
+================================= */
+
+.envelope-heading {
+    position: relative;
+    z-index: 1;
+
+    color: white;
+    margin-top: 30px;
+
+    animation: fadeIn 2s ease;
+}
+
+.envelope-subtitle {
+    color: #ffd6e7;
+    font-size: 17px;
+}
+
+.envelope-wrapper {
+    width: 220px;
+    height: 160px;
+
+    margin: 70px auto 20px;
+
+    position: relative;
+    z-index: 1;
+
+    cursor: pointer;
+
+    animation: floatEnvelope 3s ease-in-out infinite;
+}
+
+.envelope {
+    width: 220px;
+    height: 150px;
+
+    position: relative;
+
+    background: #ff5c93;
+    border-radius: 10px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #ff8bb3;
+
+    border-radius: 10px;
+}
+
+.envelope-letter {
+    position: absolute;
+
+    width: 180px;
+    height: 120px;
+
+    background: #ffd6e7;
+
+    left: 20px;
+    top: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 40px;
+
+    border-radius: 8px;
+
+    transition: transform 1s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: #ff6b9d;
+
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 0 0 10px 10px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: #ffb0ca;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+
+    transform-origin: top;
+
+    transition: transform 0.8s ease;
+
+    z-index: 3;
+}
+
+.envelope-wrapper.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-wrapper.opened .envelope-letter {
+    transform: translateY(-90px);
+}
+
+.click-text {
+    color: white;
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+
+/* =================================
+   PAGE 3 - LETTER CONTAINER
+================================= */
+
+.letter-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: 30px auto;
+
+    perspective: 1000px;
+}
+
+
+/* =================================
+   LETTER COVER
+================================= */
+
+.letter-cover {
+
+    background: linear-gradient(
+        135deg,
+        #ff477e,
+        #e879b9,
+        #b565d9
+    );
+
+    padding: 50px 25px;
+
+    border-radius: 25px;
+
+    color: white;
+
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.5);
+
+    transition: transform 1s, opacity 1s;
+}
+
+.letter-cover h2 {
+    margin: 20px 0;
+    color: white;
+}
+
+.letter-cover p {
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.cover-heart {
+    font-size: 65px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.letter-cover button {
+    margin-top: 25px;
+
+    background: white;
+    color: #e75480;
+}
+
+
+/* =================================
+   LETTER OPENING ANIMATION
+================================= */
+
+.cover-open {
+    transform: rotateX(90deg);
+    opacity: 0;
+}
+
+
+/* =================================
+   FRIENDSHIP LETTER
+================================= */
+
+.friendship-letter {
+    display: none;
+
+    background:
+        linear-gradient(
+            rgba(20, 0, 30, 0.55),
+            rgba(80, 0, 60, 0.55)
+        ),
+        url("/static/images/sus.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    line-height: 1.9;
+
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.5);
+}
+
+/* =================================
+   LETTER APPEAR ANIMATION
+================================= */
+
+.show-letter {
+    display: block;
+
+    animation: letterAppear 2s ease;
+}
+
+@keyframes letterAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(70px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =================================
+   COMMON ANIMATIONS
+================================= */
+
+@keyframes rotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatEnvelope {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 35px;
+    }
+
+    .earth {
+        font-size: 80px;
+    }
+
+    .friendship-letter {
+        padding: 25px 18px;
+    }
+
+    .photo-gallery img {
+        width: 130px;
+        height: 160px;
+    }
+
+}

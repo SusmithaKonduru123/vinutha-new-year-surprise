@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie ❤️</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="letter-container">
+
+        <!-- Letter Cover -->
+        <div class="letter-cover" id="letterCover">
+
+            <div class="cover-heart">❤️</div>
+
+            <h2>A Letter For You</h2>
+
+            <p>Written with love, especially for you.</p>
+
+            <button onclick="openLetter()">
+                OPEN YOUR LETTER 💌
+            </button>
+            <audio id="backgroundMusic" loop>
+    <source src="{{ url_for('static', filename='music/friendship.mp3') }}" type="audio/mpeg">
+</audio>
+
+        </div>
+
+        <!-- Friendship Letter -->
+       <div class="friendship-letter" id="friendshipLetter">
+
+    <h2>Happy Advance New Year, My Bestest Friend! 🥹❤️</h2>
+
+    <p>Before this year ends and a new year begins, I just want to tell you something special.</p>
+
+    <p>I don't know how to explain how important you are in my life. Some people enter our lives unexpectedly, but slowly become one of the most beautiful parts of it. You are that person to me. ❤️</p>
+
+    <p>Thank you for being there, for listening to my endless talks, for sharing your happiness and sadness with me, and for making even ordinary moments feel special. Sometimes we don't need any special plans or places. Just sitting together, talking about random things and laughing with you is enough to make my day beautiful. 🫂</p>
+
+    <p>I may not express everything perfectly, but please remember one thing: Your presence in my life means more than words can explain.</p>
+
+    <p>As we welcome another year, I wish you endless happiness, good health, success, peace and all the beautiful things your heart deserves. May every dream of yours come true. Whenever life becomes difficult, I hope you find the strength to overcome everything.</p>
+
+    <p>I don't know what the future has planned for us, but one thing I truly wish is that our friendship remains beautiful forever. More memories, more laughter, more silly talks, more secrets and countless moments together. ❤️</p>
+
+    <p>Thank you for being YOU. Never change that beautiful person you are.</p>
+
+    <p>One last thing: No matter how many years pass, I hope we never become strangers. I want us to look back one day and smile at all the memories we created together.</p>
+
+    <h2>Happy Advance New Year, My Favourite Human! ❤️🫂</h2>
+
+    <h3>With lots of love,</h3>
+    <h2>Your Best Friend Forever! 💗</h2>
+
+</div>
+
+            <!-- Our Photos -->
+
+            <div class="photo-gallery">
+
+            </div>
+
+        </div>
+
+    </div
+
+    <audio id="backgroundMusic" loop>
+        <source src="{{ url_for('static', filename='music/friendship.mp3') }}"
+                type="audio/mpeg">
+    </audio>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
